@@ -1,0 +1,50 @@
+name: Update the Ellipsus cask
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Desktop app version
+        required: true
+        type: string
+      sha256-arm64:
+        description: SHA-256 of the arm64 disk image
+        required: true
+        type: string
+      sha256-x64:
+        description: SHA-256 of the x64 disk image
+        required: true
+        type: string
+
+concurrency:
+  group: update-cask
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update the cask
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Write the cask
+        run: ruby .github/scripts/write-cask.rb
+        env:
+          VERSION: ${{ inputs.version }}
+          SHA256_ARM64: ${{ inputs.sha256-arm64 }}
+          SHA256_X64: ${{ inputs.sha256-x64 }}
+
+      - name: Commit the cask
+        run: |
+          git add Casks/ellipsus.rb
+          git diff --cached --quiet || git commit --message "ellipsus ${VERSION}"
+        env:
+          VERSION: ${{ inputs.version }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+
+      - name: Push the cask
+        run: git push origin HEAD
