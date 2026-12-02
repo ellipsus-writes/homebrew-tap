@@ -1,9 +1,9 @@
 cask "ellipsus" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.1.8"
-  sha256 arm:   "1c460caccdb8df92ccccc78bf70eaf2da93cb151b117981bff0347dc4d5be7e4",
-         intel: "8eb900cc2efe420bf0333263431ffa98ced16ed3a8b6e6dba2f71e646d53bf83"
+  version "0.1.9"
+  sha256 arm:   "d4a279cc5a694186d1921ed2361d1fa3438e0e2dee297c97cf74f3347671662c",
+         intel: "8240e6fe4a0be81cdea8a4767de7daa51ec2831de9a768ca82b6cc2feaec3696"
 
   url "https://desktop-releases.ellipsus.com/production/darwin/#{arch}/squirrel/Ellipsus-#{version}-#{arch}.dmg"
   name "Ellipsus"
